@@ -23,14 +23,14 @@ Deberías ver:
 ```
 ==================================================
 🔐 Secure Audit Lab iniciado
-📍 URL: http://localhost:3000
+📍 URL: http://localhost:3001
 📊 Logs: ./logs/
 ==================================================
 ```
 
 ### Paso 3: Abrir en navegador
 ```
-http://localhost:3000
+http://localhost:3001
 ```
 
 ## 📝 Qué Hacer Ahora

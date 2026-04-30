@@ -30,7 +30,7 @@ npm install
 npm start
 ```
 
-Luego abre: `http://localhost:3000`
+Luego abre: `http://localhost:3001`
 
 ## 📦 Lo que incluye
 
@@ -132,7 +132,7 @@ grep "IP:" logs/connections.log | cut -d' ' -f9 | sort | uniq -c | sort -rn
 ## 🔍 Ejemplo de Sesión
 
 ```
-Estudiante accede a http://localhost:3000
+Estudiante accede a http://localhost:3001
 ↓
 Intenta login con admin/123456
 ↓
@@ -163,7 +163,7 @@ El instructor puede luego revisar logs y ver exactamente qué hizo cada estudian
 
 1. **Instala dependencias:** `npm install`
 2. **Inicia servidor:** `npm start`
-3. **Abre en navegador:** `http://localhost:3000`
+3. **Abre en navegador:** `http://localhost:3001`
 4. **Monitorea:** `.\monitor.ps1` (PowerShell)
 5. **Lee documentación:** Abre `README.md`
 

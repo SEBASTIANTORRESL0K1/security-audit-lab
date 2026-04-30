@@ -29,7 +29,7 @@ npm start
 ```
 
 ### Paso 3: Explora y Prueba
-Accede a `http://localhost:3000` e interactúa con la aplicación. Intenta:
+Accede a `http://localhost:3001` e interactúa con la aplicación. Intenta:
 - Hacer login con diferentes credenciales
 - Ver la lista de usuarios
 - Intentar guardar nuevos usuarios

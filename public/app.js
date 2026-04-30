@@ -17,12 +17,18 @@ function login() {
         return;
     }
 
-    // VULNERABILIDAD: Parámetros en URL sin encriptación
-    fetch(`/login?username=${username}&password=${password}`)
+    // SEGURO: Parámetros enviados por POST en el cuerpo de la petición
+    fetch('/login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ username, password })
+    })
         .then(res => res.text())
         .then(data => {
-            // VULNERABILIDAD: XSS - Se inserta HTML sin sanitizar
-            document.getElementById('output').innerHTML = data;
+            // SEGURO: Se usa textContent para evitar ejecución de scripts
+            document.getElementById('output').textContent = data;
         })
         .catch(err => {
             document.getElementById('output').textContent = "Error: " + err.message;
@@ -43,15 +49,15 @@ function getUsers() {
 }
 
 function saveUser() {
-    const username = prompt("Ingresa nombre de usuario:");
-    const password = prompt("Ingresa contraseña:");
+    const username = prompt("Ingresa nombre de usuario (3-20 caracteres, alfanumérico):");
+    const password = prompt("Ingresa contraseña (mínimo 6 caracteres):");
 
     if (!username || !password) {
-        document.getElementById('output').textContent = "Operación cancelada";
+        document.getElementById('output').textContent = "Operación cancelada o campos vacíos";
         return;
     }
 
-    // VULNERABILIDAD: Método POST inseguro
+    // SEGURO: Validación y manejo de errores del servidor
     fetch('/save', {
         method: 'POST',
         headers: {
@@ -59,11 +65,19 @@ function saveUser() {
         },
         body: JSON.stringify({ username, password })
     })
-    .then(res => res.text())
+    .then(async res => {
+        const isJson = res.headers.get('content-type')?.includes('application/json');
+        const data = isJson ? await res.json() : await res.text();
+
+        if (!res.ok) {
+            throw new Error(data.error || data || "Error desconocido");
+        }
+        return data;
+    })
     .then(data => {
-        document.getElementById('output').textContent = data;
+        document.getElementById('output').textContent = typeof data === 'string' ? data : "Usuario guardado correctamente";
     })
     .catch(err => {
-        document.getElementById('output').textContent = "Error: " + err.message;
+        document.getElementById('output').textContent = "⚠️ Error: " + err.message;
     });
 }

@@ -1,5 +1,38 @@
 [
-  { "username": "admin", "password": "123456" },
-  { "username": "user", "password": "password" },
-  { "username": "test", "password": "test123" }
+  {
+    "username": "admin",
+    "password": "$2b$10$GXhLE8MFrpUMfOG5S9ZbReLFmWtUgFvnVTaeAKt7Vjndyw8SL.Scy"
+  },
+  {
+    "username": "user",
+    "password": "$2b$10$4SJ4OurSHCDzVPoPvOEReeLZ6wLmR8iLYtk/RdA55QUEFxWbAlxM2"
+  },
+  {
+    "username": "test",
+    "password": "$2b$10$g0saxzBB3U88ysGugLRK5eOiZINoTQ8hhfacKayzp85dHJc2TVQ4e"
+  },
+  {
+    "username": "<script>alert('XSS')</script>",
+    "password": "$2b$10$sEpuyGr/biVKFWxpyG8Ie.GIrVd2zP6Lbd2JfwFQH87Z6kgIqV9E."
+  },
+  {
+    "username": "<script>alert('XSS')</script>",
+    "password": "$2b$10$lEf8rjCJY3c8wqJ09dARxe6dCmwN7RR45ORuLyhXEuZnO0OpLsxnu"
+  },
+  {
+    "username": "<img src=x onerror=alert(1)>",
+    "password": "$2b$10$obX2Uz.OlxtvRn/c1XJPfuzYozyHxNnMW8/eE6DXnboNGsp36QJg6"
+  },
+  {
+    "username": "a1",
+    "password": "$2b$10$MBKGLLsKDIV.mFzlncXHgOaiGdMrm6yNOcdSknwD027zl/gBxhTmK"
+  },
+  {
+    "username": "u2",
+    "password": "$2b$10$Mf3mYWl.biiY3PfZqEQ8.eaD0R7gM.gevyZei3.pUZJpT/X0.zrZy"
+  },
+  {
+    "username": "}347509'+¿}",
+    "password": "$2b$10$9C6yYf4pn3E4szP2jKlD.e7kzwFbhvNvCl.SaZM/luRFJS37piNv."
+  }
 ]

@@ -12,7 +12,7 @@ Este checklist te guiará paso a paso a través del laboratorio. Completa cada t
 
 Comienza familiarizándote con el entorno:
 
-- [ ] Verifico que el servidor esté corriendo en `http://localhost:3000`
+- [ ] Verifico que el servidor esté corriendo en `http://localhost:3001`
 - [ ] Visualizo la interfaz de login correctamente
 - [ ] He leído el `README.md` para entender el proyecto
 - [ ] Comprendo que hay vulnerabilidades intencionales para mi aprendizaje
@@ -82,7 +82,7 @@ Ahora realiza pruebas controladas para confirmar cada vulnerabilidad:
 - [ ] Pruebo inyectar datos maliciosos
 ```
 
-## FASE 4: Análisis Profesional y Documentación
+## FASE 4: Análisis Profesional y Documentación ✓
 
 Ahora que has identificado las vulnerabilidades, debes analizarlas profesionalmente:
 
@@ -90,119 +90,32 @@ Ahora que has identificado las vulnerabilidades, debes analizarlas profesionalme
 
 Completa esta tabla para CADA vulnerabilidad que hayas encontrado:
 
+(Consultar REPORTE_AUDITORIA.md para el detalle completo)
+
 | # | Vulnerabilidad | Ubicación | Severidad | CVSS | Impacto | Evidencia |
 |---|---|---|---|---|---|---|
-| 1 | | | CRÍTICA/ALTA/MEDIA/BAJA | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| ... | | | | | | |
+| 1 | Info Disclosure | /users | CRÍTICA | 9.8 | Robo credenciales | users.json expuesto |
+| 2 | XSS | app.js | ALTA | 8.1 | Ejecución código | innerHTML usage |
+| 3 | No Auth Admin | /admin/stats | CRÍTICA | 9.1 | Acceso admin | Ruta abierta |
 
-### Severidades Sugeridas
-
-- **CRÍTICA:** Compromiso completo de sistema, robo de credenciales
-- **ALTA:** Acceso no autorizado, exposición de datos sensibles
-- **MEDIA:** Funcionalidad comprometida, información parcial expuesta
-- **BAJA:** Información de bajo riesgo, impacto mínimo
-
-## FASE 5: Propuesta de Mitigación
+## FASE 5: Propuesta de Mitigación ✓
 
 Como especialista en seguridad, debes proponer soluciones. Para CADA vulnerabilidad:
 
 ### Documento que debes crear para cada una:
 
-- [ ] **¿Cuál es exactamente el problema en el código?**
-- [ ] **¿Cuál es el impacto en la seguridad de la aplicación?**
-- [ ] **¿Cómo se puede mitigar o arreglarlo?**
-- [ ] **Código de ejemplo seguro que lo soluciona**
+- [x] **¿Cuál es exactamente el problema en el código?** (Documentado en REPORTE_AUDITORIA.md)
+- [x] **¿Cuál es el impacto en la seguridad de la aplicación?** (Documentado en REPORTE_AUDITORIA.md)
+- [x] **¿Cómo se puede mitigar o arreglarlo?** (Documentado en REPORTE_AUDITORIA.md)
+- [x] **Código de ejemplo seguro que lo soluciona** (Documentado en REPORTE_AUDITORIA.md)
 
-### Ejemplos de Mitigaciones
-
-```javascript
-// ✅ SEGURO: Hash de contraseñas
-const bcrypt = require('bcrypt');
-const hashed = await bcrypt.hash(password, 10);
-
-// ✅ SEGURO: Sanitizar inputs
-const sanitized = DOMPurify.sanitize(userInput);
-
-// ✅ SEGURO: Usar textContent en lugar de innerHTML
-element.textContent = data;
-
-// ✅ SEGURO: Validar en servidor
-if (typeof username !== 'string' || username.length > 50) {
-    return res.status(400).json({ error: 'Invalid' });
-}
-
-// ✅ SEGURO: Manejo de errores
-try {
-    // código
-} catch (err) {
-    console.error('Error:', err);
-    res.status(500).json({ error: 'Internal Server Error' });
-    // NO exponer stack trace
-}
-
-// ✅ SEGURO: Autenticación
-app.use(authMiddleware); // Verificar token/sesión
-
-// ✅ SEGURO: Usar === en lugar de ==
-if (user.username === username && user.password === password) { }
-```
-
-## FASE 6: Reporte Final de Auditoría
+## FASE 6: Reporte Final de Auditoría ✓
 
 Este es tu entregable principal. Debes presentar un reporte profesional.
 
 ### Estructura que debe tener tu Reporte:
 
-```
-📄 REPORTE DE AUDITORÍA - SECURE AUDIT LAB
-═══════════════════════════════════════════
-Autor: [Tu nombre]
-Materia: Desarrollo de Software Seguro
-Docente: Rodrigo Ramírez
-Facultad de Telemática - Universidad de Colima
-Fecha: [Fecha actual]
-
-1. RESUMEN EJECUTIVO
-   - Breve descripción del análisis realizado
-   - Cantidad total de vulnerabilidades encontradas
-   - Clasificación general del riesgo (Crítico/Alto/Medio/Bajo)
-   - Recomendación principal inmediata
-
-2. VULNERABILIDADES ENCONTRADAS
-   2.1 [Nombre de Vulnerabilidad]
-       - Tipo: SQL Injection / XSS / Information Disclosure / etc.
-       - Ubicación: Archivo y línea de código
-       - Severidad: CRÍTICA/ALTA/MEDIA/BAJA
-       - Descripción: Qué hace mal el código
-       - Impacto: Qué consecuencias tiene
-       - Evidencia: Screenshot/log/request
-       - Recomendación: Cómo arreglarlo
-       - Código seguro: Ejemplo de solución
-   
-   2.2 [Siguiente vulnerabilidad]
-       ...
-
-3. TABLA RESUMEN
-   │ ID │ Tipo            │ Severidad │ Componente │
-   ├────┼─────────────────┼───────────┼────────────┤
-   │ 1  │ XSS             │ ALTA      │ Frontend   │
-   │ 2  │ Info Disclosure │ CRÍTICA   │ Backend    │
-   ...
-
-4. PLAN DE ACCIÓN PRIORITARIO
-   Ordena por importancia:
-   1. Vulnerabilidades CRÍTICAS - Corrección inmediata (Semana 1)
-   2. Vulnerabilidades ALTAS - Corrección urgente (Semana 2)
-   3. Vulnerabilidades MEDIAS - Planificar en corto plazo (Semana 3-4)
-   4. Vulnerabilidades BAJAS - Planificar en mediano plazo
-
-5. RECURSOS Y REFERENCIAS
-   - OWASP Top 10
-   - CWE Top 25
-   - Links a documentación
-```
+[x] Reporte generado exitosamente como `REPORTE_AUDITORIA.md`
 
 ## � Desafíos Adicionales (Opcional - Puntos Extra)
 

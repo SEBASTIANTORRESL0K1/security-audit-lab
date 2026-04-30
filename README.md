@@ -47,7 +47,7 @@ npm start
 ```
 
 ### 3. Acceder a la aplicación
-- URL: `http://localhost:3000`
+- URL: `http://localhost:3001`
 - El servidor registrará todas las conexiones en `logs/connections.log`
 
 ## 📊 Sistema de Logging

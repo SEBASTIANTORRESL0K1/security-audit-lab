@@ -69,7 +69,7 @@ npm install
 npm start
 ```
 
-El servidor estará en: `http://localhost:3000`
+El servidor estará en: `http://localhost:3001`
 
 ### Ver logs en tiempo real:
 
@@ -185,7 +185,7 @@ grep "ACTION:" logs/activity.log | cut -d' ' -f3 | sort | uniq -c | sort -rn
 
 ### Sesión 1: Setup y Exploración (1 hora)
 - [ ] Cada estudiante corre el servidor
-- [ ] Accede a `http://localhost:3000`
+- [ ] Accede a `http://localhost:3001`
 - [ ] Lee la documentación
 - [ ] Prueba los endpoints básicos
 
@@ -234,14 +234,14 @@ cat logs/activity.log | \
 
 ## 🔧 Troubleshooting
 
-### Puerto 3000 en uso
+### Puerto 3001 en uso
 ```bash
 # Windows
-netstat -ano | findstr :3000
+netstat -ano | findstr :3001
 taskkill /PID <PID> /F
 
 # Linux/Mac
-lsof -i :3000
+lsof -i :3001
 kill -9 <PID>
 ```
 
@@ -287,7 +287,7 @@ Si tienes preguntas:
 - [ ] `npm install` ejecutado
 - [ ] Carpeta `logs/` existe
 - [ ] `npm start` corre sin errores
-- [ ] Acceso a `http://localhost:3000` funciona
+- [ ] Acceso a `http://localhost:3001` funciona
 - [ ] Logs se generan en tiempo real
 - [ ] Estudiantes entienden que es un laboratorio educativo
 - [ ] Datos de estudiantes / IPs será registrado

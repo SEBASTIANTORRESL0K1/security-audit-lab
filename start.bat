@@ -65,7 +65,7 @@ if "%choice%"=="1" (
     echo.
     echo 🚀 Iniciando servidor...
     echo.
-    echo 📍 URL: http://localhost:3000
+    echo 📍 URL: http://localhost:3001
     echo 📊 Logs: ./logs/
     echo.
     echo Presiona Ctrl+C para detener
